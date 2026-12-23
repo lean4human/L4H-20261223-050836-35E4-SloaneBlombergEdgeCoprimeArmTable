@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "985a0be307764b5bbc5acc8cb0934ffd91deb162b485559734aade8a72bc0800",
-      "source": {
-        "revision": "c0193ebb1fe02a763c362596180d24a5afa3eb09",
-        "path": "README.md",
-        "sha256": "edffc8a98d83fe0a6991156f6a0a4bfb6195d482560ab13ba1bc0b51f8c9f97f",
-        "authors": [
-          "N. J. A. Sloane",
-          "Lars Blomberg"
-        ],
-        "locator": "OEIS A257335, revision fifteen, lines two to nine, eleven, thirteen and sixteen to eighteen, printed terms, corrected first nine rounds and full table for the arm starting at two",
-        "prior_credit": "N. J. A. Sloane entered A257335 in April 2015. Lars Blomberg corrected terms four through eight and extended the table through term ten thousand. The four corrected lists supply the first nine rounds."
-      },
       "reading": {
         "en": {
           "statement": "Put $2,3,4,5$ clockwise in the upper right, lower right, lower left and upper left cells around one vertex of a square grid. Each number starts an arm. The arm starting at $2$ moves right one cell, down three, left five, up seven, then right nine, continuing clockwise with successive odd run lengths. Rotate this path about the common vertex by one, two and three clockwise quarter turns for the other arms.\n\nExtend the arms one cell at a time in the repeating order $2,3,4,5$. At each new cell put the least integer greater than $1$ that has not been used anywhere on the grid and is coprime to every number already in a cell sharing an edge with it. Diagonals impose no condition.\n\nRead the arm that starts at $2$, counting its starting cell as its first term. The first $10000$ terms match the second column of Lars Blomberg’s table linked in A257335. The target stores these terms in order in 100 rows, each containing 100 fields. Each field consists of three base-52 digits, most significant first, using A through Z for 0 through 25 and a through z for 26 through 51. For example, AAC denotes two. The first $57$ terms are\n\n    2, 7, 10, 19, 15, 31, 20, 27, 32, 39, 38, 51\n    50, 61, 56, 65, 64, 75, 74, 83, 78, 95, 86, 91\n    94, 107, 100, 117, 110, 119, 114, 137, 120, 139, 126, 149\n    142, 155, 152, 163, 156, 173, 165, 191, 170, 193, 182, 199\n    186, 205, 196, 215, 204, 223, 210, 233, 222\n\nThe corrected tables for all four arms give the following first nine rounds in placement order, starting with the seeds. In the third round the last label is $17$. The old drawing has $15$ next to $6$, violating coprimality.\n\n     2,  3,  4,  5\n     7,  8,  9,  6\n    10, 11, 13, 17\n    19, 14, 23, 12\n    15, 25, 16, 29\n    31, 22, 35, 18\n    20, 21, 24, 37\n    27, 26, 41, 28\n    32, 33, 30, 43",
@@ -36,7 +23,44 @@
           "title": "共边互素四臂螺旋中从二出发的臂及 Blomberg 的修订数表",
           "value": "修订数表保留图中的行走路线，纠正了不符合互素条件的标号。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Forty thousand placements include the seeds. Entry four times k gives row k plus one of the first table. Each block holds a hundred fields with three base-52 digits each. The first nine rounds use the corrections recorded in all four change logs.",
+        "correspondence": {
+          "conclusion": "All ten thousand first-arm entries and all thirty-six corrected labels agree with the specified finite run.",
+          "correspondence": "With right and down positive, the upper right starting cell is the origin. Each group of four placements adds one label on each arm. At round k, the integer square root selects the ring. The offset runs from zero to twice the ring index. The four cases traverse its four sides in clockwise order. The arm index advances the side by a quarter turn. Requiring the absolute coordinate differences to sum to one selects the four edge neighbours. The starting two and four occupy opposite corners. Every prior index is tested for distinctness. Minimality is required among all admissible integers above one. Forty thousand placements include the seeds. Entry four times k gives row k plus one of the first table. Each block holds a hundred fields with three base-52 digits each. The first nine rounds use the corrections recorded in all four change logs.",
+          "definitions": "The grid is infinite in all directions. Each new label must differ from every earlier label, including labels on other arms.",
+          "hypotheses": "Each table row from one through ten thousand, with global exclusion.",
+          "reviewer": "site-review-jbh61WevoNCaDXOJpjSJ6BJzq-3w91dXeCFBaTfEKi0",
+          "scope": "Forty thousand placements include the seeds. Entry four times k gives row k plus one of the first table. Each block holds a hundred fields with three base-52 digits each. The first nine rounds use the corrections recorded in all four change logs.",
+          "source_statement": "Put $2,3,4,5$ clockwise in the upper right, lower right, lower left and upper left cells around one vertex of a square grid. Each number starts an arm. The arm starting at $2$ moves right one cell, down three, left five, up seven, then right nine, continuing clockwise with successive odd run lengths. Rotate this path about the common vertex by one, two and three clockwise quarter turns for the other arms.\n\nExtend the arms one cell at a time in the repeating order $2,3,4,5$. At each new cell put the least integer greater than $1$ that has not been used anywhere on the grid and is coprime to every number already in a cell sharing an edge with it. Diagonals impose no condition.\n\nRead the arm that starts at $2$, counting its starting cell as its first term. The first $10000$ terms match the second column of Lars Blomberg’s table linked in A257335. The target stores these terms in order in 100 rows, each containing 100 fields. Each field consists of three base-52 digits, most significant first, using A through Z for 0 through 25 and a through z for 26 through 51. For example, AAC denotes two. The first $57$ terms are\n\n    2, 7, 10, 19, 15, 31, 20, 27, 32, 39, 38, 51\n    50, 61, 56, 65, 64, 75, 74, 83, 78, 95, 86, 91\n    94, 107, 100, 117, 110, 119, 114, 137, 120, 139, 126, 149\n    142, 155, 152, 163, 156, 173, 165, 191, 170, 193, 182, 199\n    186, 205, 196, 215, 204, 223, 210, 233, 222\n\nThe corrected tables for all four arms give the following first nine rounds in placement order, starting with the seeds. In the third round the last label is $17$. The old drawing has $15$ next to $6$, violating coprimality.\n\n     2,  3,  4,  5\n     7,  8,  9,  6\n    10, 11, 13, 17\n    19, 14, 23, 12\n    15, 25, 16, 29\n    31, 22, 35, 18\n    20, 21, 24, 37\n    27, 26, 41, 28\n    32, 33, 30, 43"
+        },
+        "dependencies": "Integer coordinates, integer square roots, coprimality and lists of base-52 digits.",
+        "domains": "The grid is infinite in all directions. Each new label must differ from every earlier label, including labels on other arms.",
+        "evidence": {
+          "audit_sha256": "84ee66f950e8767d85c97356881063f85aa65fb53af4585cd3b1ef022361f1bf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8e8cc4612f79cfee779c52e0c4affd9138771f8efc05136c9d2c8386d5a99c82"
+        },
+        "nonvacuity": "The second round is seven, eight, nine and six. After any finite prefix a prime larger than every used number is available. The existence formulation requires a sequence obeying the rule.",
+        "preparer": "site-publication-c0193ebb1fe02a763c362596180d24a5afa3eb09",
+        "reviewer": "site-review-jbh61WevoNCaDXOJpjSJ6BJzq-3w91dXeCFBaTfEKi0",
+        "source_sha256": "edffc8a98d83fe0a6991156f6a0a4bfb6195d482560ab13ba1bc0b51f8c9f97f",
+        "target_digest": "985a0be307764b5bbc5acc8cb0934ffd91deb162b485559734aade8a72bc0800"
+      },
+      "source": {
+        "authors": [
+          "N. J. A. Sloane",
+          "Lars Blomberg"
+        ],
+        "locator": "OEIS A257335, revision fifteen, lines two to nine, eleven, thirteen and sixteen to eighteen, printed terms, corrected first nine rounds and full table for the arm starting at two",
+        "path": "README.md",
+        "prior_credit": "N. J. A. Sloane entered A257335 in April 2015. Lars Blomberg corrected terms four through eight and extended the table through term ten thousand. The four corrected lists supply the first nine rounds.",
+        "revision": "c0193ebb1fe02a763c362596180d24a5afa3eb09",
+        "sha256": "edffc8a98d83fe0a6991156f6a0a4bfb6195d482560ab13ba1bc0b51f8c9f97f"
+      },
+      "state": "ready",
+      "target_digest": "985a0be307764b5bbc5acc8cb0934ffd91deb162b485559734aade8a72bc0800"
     }
   }
 }
