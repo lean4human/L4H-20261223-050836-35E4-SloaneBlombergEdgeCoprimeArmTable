@@ -9,5 +9,34 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261223-050836-35E4-SloaneBlombergEdgeCoprimeArmTable",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "985a0be307764b5bbc5acc8cb0934ffd91deb162b485559734aade8a72bc0800",
+      "source": {
+        "revision": "c0193ebb1fe02a763c362596180d24a5afa3eb09",
+        "path": "README.md",
+        "sha256": "edffc8a98d83fe0a6991156f6a0a4bfb6195d482560ab13ba1bc0b51f8c9f97f",
+        "authors": [
+          "N. J. A. Sloane",
+          "Lars Blomberg"
+        ],
+        "locator": "OEIS A257335, revision fifteen, lines two to nine, eleven, thirteen and sixteen to eighteen, printed terms, corrected first nine rounds and full table for the arm starting at two",
+        "prior_credit": "N. J. A. Sloane entered A257335 in April 2015. Lars Blomberg corrected terms four through eight and extended the table through term ten thousand. The four corrected lists supply the first nine rounds."
+      },
+      "reading": {
+        "en": {
+          "statement": "Put $2,3,4,5$ clockwise in the upper right, lower right, lower left and upper left cells around one vertex of a square grid. Each number starts an arm. The arm starting at $2$ moves right one cell, down three, left five, up seven, then right nine, continuing clockwise with successive odd run lengths. Rotate this path about the common vertex by one, two and three clockwise quarter turns for the other arms.\n\nExtend the arms one cell at a time in the repeating order $2,3,4,5$. At each new cell put the least integer greater than $1$ that has not been used anywhere on the grid and is coprime to every number already in a cell sharing an edge with it. Diagonals impose no condition.\n\nRead the arm that starts at $2$, counting its starting cell as its first term. The first $10000$ terms match the second column of Lars Blomberg’s table linked in A257335. The target stores these terms in order in 100 rows, each containing 100 fields. Each field consists of three base-52 digits, most significant first, using A through Z for 0 through 25 and a through z for 26 through 51. For example, AAC denotes two. The first $57$ terms are\n\n    2, 7, 10, 19, 15, 31, 20, 27, 32, 39, 38, 51\n    50, 61, 56, 65, 64, 75, 74, 83, 78, 95, 86, 91\n    94, 107, 100, 117, 110, 119, 114, 137, 120, 139, 126, 149\n    142, 155, 152, 163, 156, 173, 165, 191, 170, 193, 182, 199\n    186, 205, 196, 215, 204, 223, 210, 233, 222\n\nThe corrected tables for all four arms give the following first nine rounds in placement order, starting with the seeds. In the third round the last label is $17$. The old drawing has $15$ next to $6$, violating coprimality.\n\n     2,  3,  4,  5\n     7,  8,  9,  6\n    10, 11, 13, 17\n    19, 14, 23, 12\n    15, 25, 16, 29\n    31, 22, 35, 18\n    20, 21, 24, 37\n    27, 26, 41, 28\n    32, 33, 30, 43",
+          "title": "Blomberg’s corrected table for the arm starting at two in Sloane’s edge-coprime spiral",
+          "value": "The corrected entries separate the spiral path from the superseded labels in the drawing."
+        },
+        "zh": {
+          "statement": "在方格纸上选一个格点，依次在它右上、右下、左下、左上的四格填入 $2,3,4,5$。每个数是一条螺旋臂的起点。从 $2$ 出发的臂先向右走一格，再向下三格、向左五格、向上七格、向右九格，此后每段比上一段多两格，每次都向右转。把这条路径绕中心格点顺时针旋转四分之一圈、半圈和四分之三圈，得到其余三条臂。\n\n按起点 $2,3,4,5$ 的次序轮流延伸，每次只前进一格。在新格填入满足以下条件的最小整数。它大于 $1$，在整张方格纸上从未用过，并且与所有共边的已填邻格中的数都互素。只共角的格子不受这个限制。\n\n读取从 $2$ 出发的螺旋臂，起点算第一项。前 $10000$ 项与 A257335 所链接的 Lars Blomberg 附表的第二列完全一致。命题文件按顺序分为一百行，每行一百项，每项用三个字母按五十二进制表示，高位在左。大写 A 到 Z 表示零至二十五，小写 a 到 z 表示二十六至五十一。例如 AAC 表示二。前 $57$ 项如下。\n\n    2, 7, 10, 19, 15, 31, 20, 27, 32, 39, 38, 51\n    50, 61, 56, 65, 64, 75, 74, 83, 78, 95, 86, 91\n    94, 107, 100, 117, 110, 119, 114, 137, 120, 139, 126, 149\n    142, 155, 152, 163, 156, 173, 165, 191, 170, 193, 182, 199\n    186, 205, 196, 215, 204, 223, 210, 233, 222\n\n按修订后的四份数表，含起点在内的前九轮如下，每行一轮。第三轮最后一格填 $17$。旧图在 $6$ 旁填了 $15$，违反共边互素的要求。\n\n     2,  3,  4,  5\n     7,  8,  9,  6\n    10, 11, 13, 17\n    19, 14, 23, 12\n    15, 25, 16, 29\n    31, 22, 35, 18\n    20, 21, 24, 37\n    27, 26, 41, 28\n    32, 33, 30, 43",
+          "title": "共边互素四臂螺旋中从二出发的臂及 Blomberg 的修订数表",
+          "value": "修订数表保留图中的行走路线，纠正了不符合互素条件的标号。"
+        }
+      }
+    }
+  }
 }
